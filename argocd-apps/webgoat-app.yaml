@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webgoat
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/dberdasco99/infra-manifests.git'
+    targetRevision: main
+    path: webgoat
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: webapps
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
